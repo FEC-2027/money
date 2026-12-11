@@ -40,6 +40,7 @@ h1{text-transform:none;font-size:clamp(22px,5vw,34px);color:var(--gold);text-sha
 .dbox{background:var(--panel);border:6px solid var(--black);box-shadow:10px 10px 0 var(--black);padding:22px;max-width:480px;width:100%}
 #dtext{white-space:pre-line;font-size:18px;line-height:1.4;margin-bottom:18px}
 .drow{display:flex;gap:12px}.drow button{flex:1}
+.ds{position:relative;display:inline-block;padding:0 .12em}.ds::before,.ds::after{content:'';position:absolute;top:-.12em;bottom:-.12em;width:.09em;background:currentColor}.ds::before{left:30%}.ds::after{left:58%}
 .chead{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}
 .chead h3{margin:0}
 .sm{font-size:12px;padding:8px 12px;white-space:nowrap}
@@ -53,6 +54,34 @@ h1{text-transform:none;font-size:clamp(22px,5vw,34px);color:var(--gold);text-sha
 .li{padding:9px 4px;border-bottom:4px dotted #2b2b55;display:flex;justify-content:space-between;gap:8px;font-size:15px}
 .undone{text-decoration:line-through;opacity:.4}
 h3.lh{color:var(--gold);margin:6px 0 0}
+/* ---- one-page layout: everything fits the screen, nothing scrolls ---- */
+html,body{height:100%;overflow:hidden}
+body{height:100vh;height:100dvh;padding-block:max(6px,env(safe-area-inset-top,0px)) max(6px,env(safe-area-inset-bottom,0px));padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+.w{max-width:none;width:100%;height:100%;gap:clamp(4px,1.2vh,12px)}
+h1{margin:0;font-size:clamp(13px,3.4vh,30px);line-height:1.1;flex:none;text-shadow:3px 3px 0 var(--black)}
+.grid{flex:1;min-height:0;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(6px,1.6vh,16px)}
+.card{padding:clamp(5px,1.4vh,14px);box-shadow:4px 4px 0 var(--black);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(3px,1vh,10px);min-width:0;min-height:0}
+.card h3{font-size:clamp(11px,2.6vh,20px);margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chead{margin:0;gap:6px}
+.sm{font-size:clamp(9px,1.8vh,12px);padding:clamp(3px,.8vh,8px) clamp(5px,1vw,12px)}
+.balrow{flex:1;min-height:0;gap:clamp(4px,1vw,10px)}
+.bal{font-size:clamp(20px,min(6.5vw,9vh),52px);padding:0 clamp(6px,1vw,12px);display:flex;align-items:center;justify-content:flex-end;min-width:0;overflow:hidden}
+.hb{width:clamp(70px,16vw,128px);font-size:clamp(10px,2.4vh,18px);padding:2px;line-height:1.15}
+.ctl{margin:0;gap:clamp(4px,1vw,10px);height:clamp(32px,7.5vh,56px);flex:none}
+.ctl input{font-size:clamp(13px,2.8vh,24px);padding:0 8px}
+.pm{width:clamp(40px,7vw,72px);font-size:clamp(20px,4.4vh,34px);padding:0}
+.all{flex:none;flex-direction:row;align-items:center;justify-content:flex-start;gap:clamp(6px,1.2vw,14px)}
+.all h3{flex:none}
+.all .ctl{flex:1;min-width:0;margin:0}
+button{border-width:3px;box-shadow:3px 3px 0 var(--black)}
+.tools{flex:none;gap:clamp(4px,1vw,10px);align-items:center}
+.tools button{font-size:clamp(9px,2vh,14px);padding:clamp(5px,1.2vh,12px) clamp(6px,1.4vw,16px)}
+.tools .mute{display:flex;gap:6px;align-items:center;font-size:clamp(9px,1.8vh,13px);cursor:pointer;margin-left:auto}
+.tools .mute input{width:18px;height:18px;accent-color:var(--ok)}
+#msg{flex:none;min-height:0;height:clamp(14px,2.6vh,22px);font-size:clamp(10px,2vh,15px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dbox{max-height:96vh;overflow:auto}
+#log{overflow:auto;flex:1;min-height:0}
+@media (max-width:560px) and (orientation:portrait){.grid{grid-template-columns:1fr;grid-template-rows:repeat(4,1fr)}.card{padding:4px 8px;gap:3px}.card h3{font-size:clamp(11px,3.8vw,16px)}.chead{height:24px}.sm{font-size:clamp(9px,2.6vw,11px);padding:3px 8px}.balrow{min-height:34px}.ctl{height:clamp(30px,4.8vh,42px)}.ctl input{font-size:14px}.hb{font-size:clamp(10px,3vw,14px)}.all{padding:4px 8px}h1{font-size:clamp(12px,3.4vw,20px);white-space:nowrap}.bal{font-size:clamp(20px,min(9vw,6.5vh),44px)}.hb{width:clamp(110px,34vw,160px)}.pm{width:clamp(44px,13vw,70px)}.tools button{font-size:clamp(9px,2.6vw,13px)}}
 /* show overlay */
 .podwrap{position:fixed;inset:0;background:var(--bg);z-index:90;display:none;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 3vw 4vh;overflow:hidden}
 .podwrap.on{display:flex}
@@ -105,14 +134,19 @@ h3.lh{color:var(--gold);margin:6px 0 0}
   <div class="tools">
     <button type="button" id="undo" style="background:#ff851b">UNDO LAST</button>
     <button type="button" id="hideAll"></button>
+    <button type="button" id="logb">SHOW LOG</button>
     <button type="button" id="end" style="background:var(--gold);color:#000">END GAME</button>
     <button type="button" id="reset" style="background:#85144b">RESET GAME</button>
+    <label class="mute" for="mute"><input type="checkbox" id="mute"> Mute</label>
   </div>
   <div id="msg" role="status"></div>
-  <div class="opts"><label for="mute"><input type="checkbox" id="mute"> Mute sound</label></div>
-  <h3 class="lh">TRANSACTION LOG</h3>
-  <div id="log"></div>
 </div>
+
+<div id="logdlg" class="dlg"><div class="dbox" style="max-width:640px;height:80vh;display:flex;flex-direction:column;overflow:hidden">
+  <h3 class="lh" style="margin:0 0 10px">TRANSACTION LOG</h3>
+  <div id="log"></div>
+  <div class="drow" style="margin-top:12px;flex:none"><button type="button" id="logc" style="background:var(--btn)">HIDE LOG</button></div>
+</div></div>
 
 <div id="dlg" class="dlg"><div class="dbox"><div id="dtext"></div><div class="drow"><button type="button" id="dno" style="background:var(--btn)">CANCEL</button><button type="button" id="dok" style="background:var(--ok);color:#000">OK</button></div></div></div>
 
@@ -142,11 +176,12 @@ h3.lh{color:var(--gold);margin:6px 0 0}
 </div>
 
 <script>
+var DS='<span class="ds">S</span>';
 var TEAMS=[
-  {id:'pound',name:'POUND',color:'#3b82f6'},
-  {id:'usd',name:'U.S. DOLLAR',color:'#22a559'},
-  {id:'yen',name:'YEN',color:'#e5484d'},
-  {id:'sgd',name:'SGD',color:'#e0a800'}
+  {id:'pound',name:'POUND',sym:'(&pound;)',color:'#3b82f6'},
+  {id:'sgd',name:'BUCKS',sym:'($)',color:'#e0a800'},
+  {id:'usd',name:'DOLLARS',sym:'(S$)',color:'#22a559'},
+  {id:'yen',name:'YEN',sym:'(&yen;)',color:'#e5484d'}
 ];
 var TITLES=['SUPER BILLIONAIRE','MULTI MILLIONAIRE','MILLIONAIRE','RICH'];
 var actx=null,KEY='shopping-race-bank-v1',START=1000;
@@ -173,7 +208,7 @@ $('dok').addEventListener('click',function(){$('dlg').classList.remove('on');var
 function hidTx(x){return x.type==='bank'?!!S.hid[x.to]:(!!S.hid[x.from]||!!S.hid[x.to])}
 function render(){
   if(!built){built=true;var c='';TEAMS.forEach(function(t){
-    c+='<div class="card" style="background:'+t.color+'"><div class="chead"><h3>'+esc(t.name)+'</h3><button class="sm" id="hb-'+t.id+'" data-h="'+t.id+'" type="button">HIDE CREDIT</button></div>'
+    c+='<div class="card" style="background:'+t.color+'"><div class="chead"><h3>TEAM '+esc(t.name)+' '+t.sym+'</h3><button class="sm" id="hb-'+t.id+'" data-h="'+t.id+'" type="button">HIDE CREDIT</button></div>'
      +'<div class="balrow"><div class="bal" id="bal-'+t.id+'">0</div><button class="hb" data-send="'+t.id+'" type="button">SEND MONEY</button></div>'
      +'<div class="ctl"><input id="in-'+t.id+'" type="number" inputmode="numeric" placeholder="AMOUNT">'
      +'<button class="pm plus" data-t="'+t.id+'" data-s="1" type="button">+</button>'
@@ -218,9 +253,9 @@ function closeSend(){$('sdlg').classList.remove('on')}
 function sNext(){var a=Math.floor(+$('s-amt').value);
   if(!(a>0)){serr('KEY IN AN AMOUNT FIRST');return}
   if(a>S.bal[sd.from]){serr('NOT ENOUGH CREDIT');return}
-  sd.amt=a;serr('');var h='';TEAMS.forEach(function(t){if(t.id!==sd.from)h+='<button type="button" data-to="'+t.id+'" style="background:'+t.color+'">'+esc(t.name)+'</button>'});
+  sd.amt=a;serr('');var h='';TEAMS.forEach(function(t){if(t.id!==sd.from)h+='<button type="button" data-to="'+t.id+'" style="background:'+t.color+'">'+'TEAM '+esc(t.name)+' '+t.sym+'</button>'});
   $('s-teams').innerHTML=h;sshow('s2')}
-function sPick(id){sd.to=id;$('s3t').textContent='SEND '+fmt(sd.amt)+' CREDITS TO '+tn(nm(id))+'?';sshow('s3')}
+function sPick(id){sd.to=id;$('s3t').innerHTML='SEND '+fmt(sd.amt)+' CREDITS TO '+tn(nm(id))+' '+tm(id).sym+'?';sshow('s3')}
 function sDone(){var ok=transfer(sd.from,sd.to,sd.amt);closeSend();if(ok)msg('SENT '+fmt(sd.amt)+' FROM '+nm(sd.from)+' TO '+nm(sd.to));else msg('NOT ENOUGH CREDIT',true)}
 $('s1c').addEventListener('click',closeSend);
 $('s1n').addEventListener('click',sNext);
@@ -241,9 +276,12 @@ $('undo').addEventListener('click',function(){var h=S.hist.pop();if(!h){msg('NOT
 $('reset').addEventListener('click',function(){ask('RESET ALL BALANCES TO 1,000 AND CLEAR THE LOG?','RESET',function(){S=fresh();save();msg('GAME RESET');render()})});
 $('end').addEventListener('click',function(){ask('END THE GAME?\n\nThe announcement and podium will play. You can go back to the game afterwards.','END GAME',play)});
 function compute(){
-  var rows=TEAMS.map(function(t,i){return {id:t.id,name:t.name,color:t.color,balance:S.bal[t.id],o:i}});
+  var rows=TEAMS.map(function(t,i){return {id:t.id,name:t.name,sym:t.sym,color:t.color,balance:S.bal[t.id],o:i}});
   rows.sort(function(a,b){return b.balance-a.balance||a.o-b.o});
   return rows.map(function(r,i){r.rank=i+1;r.title=TITLES[i];return r})}
+$('logb').addEventListener('click',function(){$('logdlg').classList.add('on')});
+$('logc').addEventListener('click',function(){$('logdlg').classList.remove('on')});
+$('logdlg').addEventListener('click',function(e){if(e.target===$('logdlg'))$('logdlg').classList.remove('on')});
 render();
 
 var podT=[],podI=[];
@@ -303,7 +341,7 @@ function tadah(){try{var A=audio();if(!A)return;var t=A.currentTime;
  [523,659,784,1047].forEach(function(hz){note(hz,0.34,1.6,'sawtooth',0.07)});note(131,0.34,1.6,'square',0.08);note(262,0.34,1.6,'square',0.05)}catch(e){}}
 function podiumHTML(p,showBal){var hts=[48,36,26,17],dl=[3.0,2.1,1.2,0.3],order=[3,2,1,0],h='<div class="pod">';
  order.forEach(function(i){var x=p[i];if(!x)return;var d=dl[i];
-  h+='<div class="pcol'+(i===0?' win':'')+'"><div class="plabel" style="animation-delay:'+(d+0.7)+'s"><div class="pname">'+tn(x.name)+'</div>'+(showBal?'<div class="pbal">'+fmt(x.balance)+'</div>':'')+'</div><div class="pblock" style="height:'+hts[i]+'vh;background-color:'+x.color+';animation-delay:'+d+'s"></div></div>'});
+  h+='<div class="pcol'+(i===0?' win':'')+'"><div class="plabel" style="animation-delay:'+(d+0.7)+'s"><div class="pname">'+tn(x.name)+' '+x.sym+'</div>'+(showBal?'<div class="pbal">'+fmt(x.balance)+'</div>':'')+'</div><div class="pblock" style="height:'+hts[i]+'vh;background-color:'+x.color+';animation-delay:'+d+'s"></div></div>'});
  return h+'</div>'+rain(4,false,14)+twinkles()}
 function tn(n){n=String(n).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]});return /^team /i.test(n)?n:'TEAM '+n}
 function applause(sec,vol){try{var A=audio();if(!A||sec<=0)return;var t0=A.currentTime,n=Math.floor(sec*40);
@@ -325,7 +363,7 @@ function runShow(p,getP,showBal,K,done){var body=document.getElementById('podbod
   at(s,function(){body.innerHTML='<div class="ann"><div class="akick on">'+KICK[j]+'</div><div class="atitle" style="animation-delay:.7s;animation-fill-mode:both">'+x.title+'</div>'+spk+'<div class="aname">&nbsp;</div></div>'});
   at(s+pre,function(){var a=body.querySelector('.ann');if(!a)return;a.classList.add('rolling');drumroll(roll/1000);tension(roll/1000);coinShower(roll/1000)});
   at(s+pre+roll,function(){var a=body.querySelector('.ann'),n=body.querySelector('.aname');if(!n)return;a.classList.remove('rolling');var tt=a.querySelector('.atitle');if(tt){tt.style.animation='none';tt.style.opacity='1'}
-   n.innerHTML=tn(x.name);n.style.background=x.color;n.className='aname show';tadah();burst()});
+   n.innerHTML=tn(x.name)+' '+x.sym;n.style.background=x.color;n.className='aname show';tadah();burst()});
   at(s+pre+roll+1500*K,function(){applause(Math.max(0.8,(hold-1500*K)/1000),j===3?1.2:0.9)});
   t=s+pre+roll+hold});
  at(t,function(){body.innerHTML=podiumHTML(getP(),showBal);if(done)done()})}
@@ -333,7 +371,7 @@ function play(){stopShow();var K=1;
   $('pod').classList.add('on');$('podbody').innerHTML='';runShow(compute(),compute,true,K)}
 $('replay').addEventListener('click',play);
 $('close').addEventListener('click',function(){stopShow();$('pod').classList.remove('on')});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){stopShow();$('pod').classList.remove('on');$('dlg').classList.remove('on');closeSend()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){stopShow();$('pod').classList.remove('on');$('dlg').classList.remove('on');$('logdlg').classList.remove('on');closeSend()}});
 </script>
 
 </body></html>
